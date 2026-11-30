@@ -19,6 +19,11 @@
       "source": "/contact.html",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/archive.html",
+      "destination": "/archive",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -33,6 +38,10 @@
     {
       "source": "/contact",
       "destination": "/contact.html"
+    },
+    {
+      "source": "/archive",
+      "destination": "/archive.html"
     }
   ]
 }
