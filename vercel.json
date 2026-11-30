@@ -43,5 +43,15 @@
       "source": "/archive",
       "destination": "/archive.html"
     }
+  ],
+  "builds": [
+    {
+      "src": "api/subscribe.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "*.{html,css,svg,ico,png,jpeg,jpg,mp4}",
+      "use": "@vercel/static"
+    }
   ]
 }
