@@ -260,17 +260,25 @@ main.home-main, main.contact-main {
 #signup {
   background: #000000;
   border-color: #f0793a;
+  width: min(480px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  border-radius: 14px;
 }
 #signup-title {
   margin: 0 0 8px;
   padding-inline: 12px;
   text-align: center;
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
 }
+#signup .signup-intro { text-align: center; }
+#signup .signup-fields { display: grid; gap: 12px; }
+#signup .signup-fields label { display: grid; gap: 5px; }
 #signup .signup-logo {
   display: block;
   width: 240px;
   max-width: 100%;
-  height: auto;
+  height: min(160px, 22vh);
+  object-fit: contain;
   margin: 0 auto;
 }
 #signup .close:focus-visible {
@@ -312,9 +320,17 @@ main.home-main, main.contact-main {
 }
 
 #signup .cta {
-  justify-self: end;
-  width: fit-content;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  background: #fff6fb;
+  color: #09060d;
 }
+#signup .cta:hover, #signup .cta:focus-visible {
+  background: #f0793a;
+  color: #09060d;
+}
+#signup [role="status"]:empty { display: none; }
 
 #signup input {
   border-radius: 8px;
@@ -405,12 +421,23 @@ main.home-main {
   </nav>
 </footer>
 
-<dialog id="signup" aria-label="Subscribe">
+<dialog id="signup" aria-labelledby="signup-title">
   <button class="close" type="button" aria-label="Close sign-up" autofocus>×</button>
   <form action="/api/subscribe" method="post">
     <img class="signup-logo" src="/signup-logo.svg" alt="" width="2048" height="2048">
-    <label for="email">Email address</label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+    <h2 id="signup-title">Join the Transmission Funk mailing list</h2>
+    <p class="note signup-intro">Get early access, show announcements and news.</p>
+    <div class="signup-fields">
+      <label>Email address
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+      </label>
+      <label>Name (optional)
+        <input name="name" autocomplete="name" maxlength="100" placeholder="Your name">
+      </label>
+      <label>Phone (WhatsApp or Telegram, optional)
+        <input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+44">
+      </label>
+    </div>
     <div hidden aria-hidden="true">
       <input type="text" name="website" tabindex="-1" autocomplete="off">
     </div>

@@ -13,12 +13,21 @@ module.exports = async function subscribe(req, res) {
     return res.status(403).json({ message: 'Please sign up from the Transmission Funk homepage.' });
   }
 
-  const { email, website } = req.body ?? {};
+  const { email, name, phone, website } = req.body ?? {};
   const address = typeof email === 'string' ? email.trim() : '';
   if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
     return res.status(400).json({ message: 'Enter a valid email address.' });
   }
   if (website) return res.status(200).json({ ok: true });
+
+  const fullName = typeof name === 'string' ? name.trim() : '';
+  const phoneNumber = typeof phone === 'string' ? phone.trim() : '';
+  if (fullName.length > 100 || (phoneNumber && !/^\+?[\d ().-]{5,31}$/.test(phoneNumber))) {
+    return res.status(400).json({ message: 'Check the name and phone number and try again.' });
+  }
+  const mergeFields = {};
+  if (fullName) mergeFields.FNAME = fullName;
+  if (phoneNumber) mergeFields.PHONE = phoneNumber;
 
   const key = process.env.MAILCHIMP_API_KEY;
   const region = key?.match(/-(us\d+)$/)?.[1];
@@ -33,7 +42,7 @@ module.exports = async function subscribe(req, res) {
         Authorization: 'Basic ' + Buffer.from('transmissionfunk:' + key).toString('base64'),
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ email_address: address, status: 'pending' }),
+      body: JSON.stringify({ email_address: address, status: 'pending', merge_fields: mergeFields }),
       signal: AbortSignal.timeout(8000),
     });
     const detail = result.ok ? null : await result.json().catch(() => null);
