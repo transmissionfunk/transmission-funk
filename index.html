@@ -262,7 +262,6 @@ main.home-main, main.contact-main {
   background: #000000;
   border-color: #f0793a;
 }
-#signup-verification { color: var(--ink); }
 #signup-title {
   margin: 0 0 8px;
   padding-inline: 12px;
@@ -410,15 +409,14 @@ main.home-main {
 <dialog id="signup" aria-label="Subscribe">
   <button class="close" type="button" aria-label="Close sign-up">×</button>
   <p class="note">Sign up for exclusive content from Transmission Funk.</p>
-  <form action="https://transmissionfunk.us11.list-manage.com/subscribe/post?u=549edda360c5f47f51e10d5de&amp;id=757ea37a97&amp;f_id=00edc3e1f0" method="post">
+  <form action="/api/subscribe" method="post">
     <label for="email">Email address</label>
-    <input id="email" name="EMAIL" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required autofocus>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required autofocus>
     <div hidden aria-hidden="true">
-      <input type="text" name="b_549edda360c5f47f51e10d5de_757ea37a97" tabindex="-1" autocomplete="off">
+      <input type="text" name="website" tabindex="-1" autocomplete="off">
     </div>
     <button type="submit" class="cta">Subscribe <span class="button-arrow" aria-hidden="true">→</span></button>
     <p class="note" role="status"></p>
-    <a class="note" id="signup-verification" target="_blank" rel="noopener noreferrer" hidden>Complete security check (opens in a new tab)</a>
   </form>
 </dialog>
 <script>
@@ -439,7 +437,6 @@ updateAnimation();
 const dialog = document.querySelector('#signup');
 const form = dialog.querySelector('form');
 const status = dialog.querySelector('[role="status"]');
-const verificationLink = dialog.querySelector('#signup-verification');
 
 document.querySelector('#open-signup').addEventListener('click', () => dialog.showModal());
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
@@ -449,64 +446,33 @@ dialog.addEventListener('close', () => {
   if (submitButton.disabled) return;
   form.reset();
   status.textContent = '';
-  verificationLink.hidden = true;
 });
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
 
-  const url = new URL(form.action);
-  url.pathname += '-json';
-  const callback = 'tfSignup_' + crypto.randomUUID().replaceAll('-', '');
-  url.searchParams.set('c', callback);
-  for (const [name, value] of new FormData(form)) {
-    url.searchParams.set(name, value);
-  }
-
-  const script = document.createElement('script');
-  script.src = url.href;
-  script.referrerPolicy = 'no-referrer';
   submitButton.disabled = true;
-  verificationLink.hidden = true;
   status.textContent = 'Submitting…';
 
-  function finish(response) {
-    clearTimeout(timeout);
-    delete window[callback];
-    script.remove();
-    submitButton.disabled = false;
-
-    if (response?.result === 'success') {
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    const result = await response.json();
+    if (response.ok && result.ok) {
       form.reset();
-      status.textContent = 'Thanks for signing up. Check your inbox for next steps.';
-      return;
+      status.textContent = 'Thanks for signing up. If you’re new to the list, check your inbox to confirm.';
+    } else {
+      status.textContent = result.message || 'Couldn’t submit your signup. Please try again.';
     }
-
-    if (response?.msg === 'captcha') {
-      const verificationUrl = new URL(form.action);
-      if (response.params && typeof response.params === 'object' && Object.keys(response.params).length) {
-        verificationUrl.search = new URLSearchParams(response.params).toString();
-      } else {
-        verificationUrl.pathname = '/subscribe';
-        verificationUrl.searchParams.delete('f_id');
-      }
-      verificationLink.href = verificationUrl.href;
-      verificationLink.hidden = false;
-      status.textContent = 'Mailchimp needs a quick security check to finish your signup.';
-      return;
-    }
-
-    const message = document.createElement('template');
-    message.innerHTML = typeof response?.msg === 'string' ? response.msg : '';
-    status.textContent = message.content.textContent.replace(/^\d+\s*-\s*/, '').trim()
-      || 'Couldn’t submit your signup. Please try again.';
+  } catch {
+    status.textContent = 'Couldn’t submit your signup. Please try again.';
+  } finally {
+    submitButton.disabled = false;
   }
-
-  const timeout = setTimeout(() => finish(), 15000);
-  window[callback] = finish;
-  script.onerror = () => finish();
-  document.head.append(script);
 });
 </script>
 <script>
