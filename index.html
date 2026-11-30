@@ -19,6 +19,13 @@ button { font: inherit; cursor: pointer; }
 .cta:hover { background: #6d40f5; }
 .hero .cta { margin-top: 24px; }
 :focus-visible { outline: 2px solid #65efff; outline-offset: 5px; }
+dialog { width: min(440px, calc(100% - 36px)); padding: 34px 26px 28px; border: 1px solid var(--pink); background: #160d19; color: var(--ink); }
+dialog::backdrop { background: #07030bdc; }
+h2 { margin: 0 30px 8px 0; font-size: 1.55rem; }
+.close { position: absolute; top: 8px; right: 8px; background: transparent; color: var(--ink); border: 0; width: 44px; height: 44px; font-size: 1.5rem; }
+form { display: grid; gap: 12px; margin-top: 20px; }
+input { width: 100%; padding: 12px; background: #09060d; color: var(--ink); border: 1px solid #886f88; font: inherit; }
+.note { font-size: .9rem; }
 @media (max-width: 480px) { .hero { padding-inline: 16px; } .logo { margin-top: 0; } }
 
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(20px, 4vw, 56px); min-height: 104px; }
@@ -42,8 +49,7 @@ main { min-height: calc(100svh - 104px); }
 @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } .brand { width: 140px; height: 60px; } }
 
 
-#open-signup {
-  text-decoration: none;
+:is(#open-signup, #signup .cta) {
   --button-gold: #F7E614;
   gap: 8px;
   font-size: 15px;
@@ -61,13 +67,13 @@ main { min-height: calc(100svh - 104px); }
   color: var(--button-gold);
   box-shadow: 0 0 9px 3px rgba(247, 230, 20, 0.1);
 }
-#open-signup:hover {
+:is(#open-signup, #signup .cta):hover {
   color: #FFF36B;
   background: #000000;
   box-shadow: 0 0 12px 3px rgba(247, 230, 20, 0.25);
 }
 @media (prefers-reduced-motion: reduce) {
-  #open-signup { transition: none; }
+  :is(#open-signup, #signup .cta) { transition: none; }
 }
 
 .nav-link {
@@ -102,7 +108,7 @@ main { min-height: calc(100svh - 104px); }
 input, textarea, select, button { font-family: inherit; }
 
 /* White outlined buttons with moving arrows. */
-.cta, #open-signup, .nav-link {
+.cta, :is(#open-signup, #signup .cta), .nav-link {
   color: #ffffff;
   border-color: #ffffff;
   background: #000000;
@@ -110,7 +116,7 @@ input, textarea, select, button { font-family: inherit; }
   box-shadow: 0 0 9px 3px rgba(255, 255, 255, 0.1);
 }
 .cta:hover, .cta:focus-visible,
-#open-signup:hover, #open-signup:focus-visible,
+:is(#open-signup, #signup .cta):hover, :is(#open-signup, #signup .cta):focus-visible,
 .nav-link:hover, .nav-link:focus-visible, .nav-link[aria-current] {
   color: #ffffff;
   background: #000000;
@@ -150,7 +156,7 @@ body, main, .contact-main { background: #000; }
 
 
 .cta:hover, .cta:focus-visible,
-#open-signup:hover, #open-signup:focus-visible,
+:is(#open-signup, #signup .cta):hover, :is(#open-signup, #signup .cta):focus-visible,
 .nav-link:hover, .nav-link:focus-visible {
   color: #f0793a;
   border-color: #f0793a;
@@ -182,7 +188,7 @@ body, main, .contact-main { background: #000; }
 }
 
 
-#open-signup {
+:is(#open-signup, #signup .cta) {
   padding: 9px 22px;
   min-height: 40px;
   font-size: 13px;
@@ -252,6 +258,63 @@ main.home-main, main.contact-main {
 }
 
 
+#signup {
+  background: #000000;
+  border-color: #f0793a;
+}
+#signup-title {
+  margin: 0 0 8px;
+  padding-inline: 12px;
+  text-align: center;
+}
+#signup > .note {
+  text-align: center;
+}
+
+#signup input:focus {
+  outline: 1px solid #ffffff;
+  outline-offset: 2px;
+  border-color: #ffffff;
+  box-shadow: none;
+}
+
+#signup input,
+#signup input:hover,
+#signup input:focus {
+  background: #000000;
+  background-image: none;
+  color: #ffffff;
+  box-shadow: none;
+}
+#signup input:-webkit-autofill,
+#signup input:-webkit-autofill:hover,
+#signup input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #000000 inset;
+  box-shadow: 0 0 0 1000px #000000 inset;
+}
+
+
+#signup input,
+#signup input:hover,
+#signup input:focus {
+  border: 1px solid #ffffff;
+  background: #000000;
+}
+
+#signup .cta {
+  justify-self: end;
+  width: fit-content;
+}
+
+#signup input {
+  border-radius: 8px;
+}
+
+
+
+
 /* Centre the responsive TV and subscription content between header and footer. */
 main.home-main {
   display: flex;
@@ -318,7 +381,7 @@ main.home-main {
       <img src="logo.jpeg" width="508" height="336" alt="TransmissionFunk">
     </video>
     <p>Sign up for exclusive content</p>
-    <a class="cta" id="open-signup" href="https://transmissionfunk.us11.list-manage.com/subscribe?u=549edda360c5f47f51e10d5de&amp;id=757ea37a97">Subscribe <span class="button-arrow" aria-hidden="true">→</span></a>
+    <button class="cta" id="open-signup" type="button">Subscribe <span class="button-arrow" aria-hidden="true">→</span></button>
   </section>
 </main>
 
@@ -343,6 +406,19 @@ main.home-main {
   </nav>
 </footer>
 
+<dialog id="signup" aria-label="Subscribe">
+  <button class="close" type="button" aria-label="Close sign-up">×</button>
+  <p class="note">Sign up for exclusive content from Transmission Funk.</p>
+  <form action="https://transmissionfunk.us11.list-manage.com/subscribe/post?u=549edda360c5f47f51e10d5de&amp;id=757ea37a97&amp;f_id=00edc3e1f0" method="post">
+    <label for="email">Email address</label>
+    <input id="email" name="EMAIL" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required autofocus>
+    <div hidden aria-hidden="true">
+      <input type="text" name="b_549edda360c5f47f51e10d5de_757ea37a97" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit" class="cta">Subscribe <span class="button-arrow" aria-hidden="true">→</span></button>
+    <p class="note" role="status"></p>
+  </form>
+</dialog>
 <script>
 const animation = document.querySelector('video');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -357,6 +433,62 @@ function updateAnimation() {
 
 reducedMotion.addEventListener('change', updateAnimation);
 updateAnimation();
+
+const dialog = document.querySelector('#signup');
+const form = dialog.querySelector('form');
+const status = dialog.querySelector('[role="status"]');
+
+document.querySelector('#open-signup').addEventListener('click', () => dialog.showModal());
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+const submitButton = form.querySelector('button[type="submit"]');
+
+dialog.addEventListener('close', () => {
+  if (submitButton.disabled) return;
+  form.reset();
+  status.textContent = '';
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (submitButton.disabled) return;
+
+  const url = new URL(form.action);
+  url.pathname += '-json';
+  const callback = 'tfSignup_' + crypto.randomUUID().replaceAll('-', '');
+  url.searchParams.set('c', callback);
+  for (const [name, value] of new FormData(form)) {
+    url.searchParams.set(name, value);
+  }
+
+  const script = document.createElement('script');
+  script.src = url.href;
+  script.referrerPolicy = 'no-referrer';
+  submitButton.disabled = true;
+  status.textContent = 'Submitting…';
+
+  function finish(response) {
+    clearTimeout(timeout);
+    delete window[callback];
+    script.remove();
+    submitButton.disabled = false;
+
+    if (response?.result === 'success') {
+      form.reset();
+      status.textContent = 'Thanks for signing up. Check your inbox for next steps.';
+      return;
+    }
+
+    const message = document.createElement('template');
+    message.innerHTML = typeof response?.msg === 'string' ? response.msg : '';
+    status.textContent = message.content.textContent.replace(/^\d+\s*-\s*/, '').trim()
+      || 'Couldn’t submit your signup. Please try again.';
+  }
+
+  const timeout = setTimeout(() => finish(), 15000);
+  window[callback] = finish;
+  script.onerror = () => finish();
+  document.head.append(script);
+});
 </script>
 <script>
 const glassMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
