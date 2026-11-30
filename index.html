@@ -262,6 +262,7 @@ main.home-main, main.contact-main {
   background: #000000;
   border-color: #f0793a;
 }
+#signup-verification { color: var(--ink); }
 #signup-title {
   margin: 0 0 8px;
   padding-inline: 12px;
@@ -417,6 +418,7 @@ main.home-main {
     </div>
     <button type="submit" class="cta">Subscribe <span class="button-arrow" aria-hidden="true">→</span></button>
     <p class="note" role="status"></p>
+    <a class="note" id="signup-verification" target="_blank" rel="noopener noreferrer" hidden>Complete security check (opens in a new tab)</a>
   </form>
 </dialog>
 <script>
@@ -437,6 +439,7 @@ updateAnimation();
 const dialog = document.querySelector('#signup');
 const form = dialog.querySelector('form');
 const status = dialog.querySelector('[role="status"]');
+const verificationLink = dialog.querySelector('#signup-verification');
 
 document.querySelector('#open-signup').addEventListener('click', () => dialog.showModal());
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
@@ -446,6 +449,7 @@ dialog.addEventListener('close', () => {
   if (submitButton.disabled) return;
   form.reset();
   status.textContent = '';
+  verificationLink.hidden = true;
 });
 
 form.addEventListener('submit', event => {
@@ -464,6 +468,7 @@ form.addEventListener('submit', event => {
   script.src = url.href;
   script.referrerPolicy = 'no-referrer';
   submitButton.disabled = true;
+  verificationLink.hidden = true;
   status.textContent = 'Submitting…';
 
   function finish(response) {
@@ -475,6 +480,20 @@ form.addEventListener('submit', event => {
     if (response?.result === 'success') {
       form.reset();
       status.textContent = 'Thanks for signing up. Check your inbox for next steps.';
+      return;
+    }
+
+    if (response?.msg === 'captcha') {
+      const verificationUrl = new URL(form.action);
+      if (response.params && typeof response.params === 'object' && Object.keys(response.params).length) {
+        verificationUrl.search = new URLSearchParams(response.params).toString();
+      } else {
+        verificationUrl.pathname = '/subscribe';
+        verificationUrl.searchParams.delete('f_id');
+      }
+      verificationLink.href = verificationUrl.href;
+      verificationLink.hidden = false;
+      status.textContent = 'Mailchimp needs a quick security check to finish your signup.';
       return;
     }
 
