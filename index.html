@@ -272,7 +272,6 @@ main.home-main, main.contact-main {
 }
 #signup .signup-intro { text-align: center; }
 #signup .signup-fields { display: grid; gap: 12px; }
-#signup .signup-fields label { display: grid; gap: 5px; }
 #signup .signup-logo {
   display: block;
   width: 240px;
@@ -428,15 +427,9 @@ main.home-main {
     <h2 id="signup-title">Join the Transmission Funk mailing list</h2>
     <p class="note signup-intro">Get early access, show announcements and news.</p>
     <div class="signup-fields">
-      <label>Email address
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-      </label>
-      <label>Name
-        <input name="name" autocomplete="name" maxlength="100" placeholder="Your name">
-      </label>
-      <label>Phone
-        <input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+44">
-      </label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-label="Email address" placeholder="Email address" required>
+      <input name="name" autocomplete="name" maxlength="100" aria-label="Name" placeholder="Name">
+      <input name="phone" type="tel" autocomplete="tel" maxlength="32" aria-label="Phone" placeholder="Phone">
     </div>
     <div hidden aria-hidden="true">
       <input type="text" name="website" tabindex="-1" autocomplete="off">
