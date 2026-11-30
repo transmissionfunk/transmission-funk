@@ -17,7 +17,6 @@ p { margin: 0; color: #d9cbd9; line-height: 1.55; }
 button { font: inherit; cursor: pointer; }
 .cta { display: inline-flex; justify-content: center; align-items: center; gap: 22px; padding: 14px 24px; min-height: 52px; border: 1px solid #5622f1; border-radius: 999px; background: #5622f1; color: #ffffff; font-weight: 800; box-shadow: 4px 4px 0 #30118a; }
 .cta:hover { background: #6d40f5; }
-.hero .cta { margin-top: 24px; }
 :focus-visible { outline: 2px solid #65efff; outline-offset: 5px; }
 dialog { width: min(440px, calc(100% - 36px)); padding: 34px 26px 28px; border: 1px solid var(--pink); background: #160d19; color: var(--ink); }
 dialog::backdrop { background: #07030bdc; }
@@ -49,7 +48,7 @@ main { min-height: calc(100svh - 104px); }
 @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } .brand { width: 140px; height: 60px; } }
 
 
-:is(#open-signup, #signup .cta) {
+#signup .cta {
   --button-gold: #F7E614;
   gap: 8px;
   font-size: 15px;
@@ -67,13 +66,13 @@ main { min-height: calc(100svh - 104px); }
   color: var(--button-gold);
   box-shadow: 0 0 9px 3px rgba(247, 230, 20, 0.1);
 }
-:is(#open-signup, #signup .cta):hover {
+#signup .cta:hover {
   color: #FFF36B;
   background: #000000;
   box-shadow: 0 0 12px 3px rgba(247, 230, 20, 0.25);
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#open-signup, #signup .cta) { transition: none; }
+  #signup .cta { transition: none; }
 }
 
 .nav-link {
@@ -108,7 +107,7 @@ main { min-height: calc(100svh - 104px); }
 input, textarea, select, button { font-family: inherit; }
 
 /* White outlined buttons with moving arrows. */
-.cta, :is(#open-signup, #signup .cta), .nav-link {
+.cta, #signup .cta, .nav-link {
   color: #ffffff;
   border-color: #ffffff;
   background: #000000;
@@ -116,7 +115,7 @@ input, textarea, select, button { font-family: inherit; }
   box-shadow: 0 0 9px 3px rgba(255, 255, 255, 0.1);
 }
 .cta:hover, .cta:focus-visible,
-:is(#open-signup, #signup .cta):hover, :is(#open-signup, #signup .cta):focus-visible,
+#signup .cta:hover, #signup .cta:focus-visible,
 .nav-link:hover, .nav-link:focus-visible, .nav-link[aria-current] {
   color: #ffffff;
   background: #000000;
@@ -156,7 +155,7 @@ body, main, .contact-main { background: #000; }
 
 
 .cta:hover, .cta:focus-visible,
-:is(#open-signup, #signup .cta):hover, :is(#open-signup, #signup .cta):focus-visible,
+#signup .cta:hover, #signup .cta:focus-visible,
 .nav-link:hover, .nav-link:focus-visible {
   color: #f0793a;
   border-color: #f0793a;
@@ -188,7 +187,7 @@ body, main, .contact-main { background: #000; }
 }
 
 
-:is(#open-signup, #signup .cta) {
+#signup .cta {
   padding: 9px 22px;
   min-height: 40px;
   font-size: 13px;
@@ -341,13 +340,6 @@ main.home-main {
   aspect-ratio: 4 / 5;
   object-fit: contain;
 }
-.home-main .hero > p {
-  margin: 12px 0 0;
-}
-.home-main .hero .cta {
-  flex-shrink: 0;
-  margin-top: 16px;
-}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -380,8 +372,6 @@ main.home-main {
       <source src="TF_TV_V1.mp4" type="video/mp4">
       <img src="logo.jpeg" width="508" height="336" alt="TransmissionFunk">
     </video>
-    <p>Sign up for exclusive content</p>
-    <button class="cta" id="open-signup" type="button">Subscribe <span class="button-arrow" aria-hidden="true">→</span></button>
   </section>
 </main>
 
@@ -407,11 +397,11 @@ main.home-main {
 </footer>
 
 <dialog id="signup" aria-label="Subscribe">
-  <button class="close" type="button" aria-label="Close sign-up">×</button>
+  <button class="close" type="button" aria-label="Close sign-up" autofocus>×</button>
   <p class="note">Sign up for exclusive content from Transmission Funk.</p>
   <form action="/api/subscribe" method="post">
     <label for="email">Email address</label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required autofocus>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
     <div hidden aria-hidden="true">
       <input type="text" name="website" tabindex="-1" autocomplete="off">
     </div>
@@ -438,7 +428,14 @@ const dialog = document.querySelector('#signup');
 const form = dialog.querySelector('form');
 const status = dialog.querySelector('[role="status"]');
 
-document.querySelector('#open-signup').addEventListener('click', () => dialog.showModal());
+let shouldShowSignup = true;
+try {
+  shouldShowSignup = sessionStorage.getItem('tfSignupShown') !== 'true';
+  if (shouldShowSignup) sessionStorage.setItem('tfSignupShown', 'true');
+} catch {
+  // The popup can still open when browser storage is unavailable.
+}
+if (shouldShowSignup) dialog.showModal();
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 const submitButton = form.querySelector('button[type="submit"]');
 
