@@ -42,6 +42,10 @@
     {
       "source": "/archive",
       "destination": "/archive.html"
+    },
+    {
+      "source": "/api/subscribe",
+      "destination": "/api/subscribe.js"
     }
   ],
   "builds": [
