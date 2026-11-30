@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Merch | Transmission Funk">
+<title>Merch | Transmission Funk</title>
+<link rel="stylesheet" href="inner-pages.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Transmission Funk home"><img src="tf-logo-glitch.jpg" alt="Transmission Funk" width="720" height="720"></a>
+  <nav class="desktop-navigation" aria-label="Main navigation">
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="merch.html" aria-current="page">Merch</a>
+    <a class="nav-link" href="archive.html">Archive</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+  </nav>
+<details class="mobile-menu">
+    <summary aria-label="Navigation menu">
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+    </summary>
+    <nav class="mobile-dropdown" aria-label="Mobile navigation">
+      <a href="about.html">About</a>
+      <a href="merch.html" aria-current="page">Merch</a>
+      <a href="archive.html">Archive</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </details>
+</header>
+<main class="contact-main">
+  <section class="contact-content" aria-labelledby="page-title">
+    <h1 id="page-title">Merch</h1>
+    <p>No merchandise is listed yet.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 | Transmission Funk</p>
+  <nav class="footer-socials" aria-label="Social media">
+    <a href="https://www.instagram.com/transmissionfunk/" aria-label="Transmission Funk on Instagram" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+    <a href="https://soundcloud.com/transmissionfunk" aria-label="Transmission Funk on SoundCloud" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 28 24" aria-hidden="true">
+        <g stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+          <path d="M2 13v4 M5 10v9 M8 8v11 M11 6v13"/>
+        </g>
+        <path fill="currentColor" d="M14 19h9a4 4 0 0 0 0-8 4 4 0 0 0-1.3.2A6.5 6.5 0 0 0 14 5.7Z"/>
+      </svg>
+    </a>
+  </nav>
+</footer>
+
+<script>
+const mobileMenu = document.querySelector('.mobile-menu');
+document.addEventListener('click', event => {
+  if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus();
+  }
+});
+mobileMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) mobileMenu.open = false;
+});
+window.matchMedia('(max-width: 680px)').addEventListener('change', () => {
+  mobileMenu.open = false;
+});
+</script>
+</body>
+</html>
