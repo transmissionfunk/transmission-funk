@@ -239,8 +239,7 @@ main.home-main, main.contact-main {
 }
 
 </style>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 <header class="site-header">
@@ -270,6 +269,8 @@ main.home-main, main.contact-main {
         <input id="name" name="name" autocomplete="name" maxlength="150" required>
         <label for="contact-email">Email address</label>
         <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="phone">Phone number (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
         <label for="message">Message</label>
         <textarea id="message" name="message" maxlength="3000" required></textarea>
         <button class="cta" type="submit">Send <span class="button-arrow" aria-hidden="true">→</span></button>
@@ -305,7 +306,7 @@ document.querySelector('#enquiry-form').addEventListener('submit', function (eve
   event.preventDefault();
   const details = new FormData(this);
   const subject = 'Transmission Funk enquiry from ' + details.get('name');
-  const body = 'Name: ' + details.get('name') + '\nEmail: ' + details.get('email') + '\n\n' + details.get('message');
+  const body = 'Name: ' + details.get('name') + '\nEmail: ' + details.get('email') + '\nPhone: ' + (details.get('phone') || 'Not provided') + '\n\n' + details.get('message');
   window.location.href = 'mailto:transmissionfunk@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   document.querySelector('#enquiry-status').textContent = 'Send the enquiry from your email app. You can also email transmissionfunk@gmail.com directly.';
 });
