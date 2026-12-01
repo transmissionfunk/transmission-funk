@@ -423,7 +423,7 @@ main.home-main {
 <dialog id="signup" aria-labelledby="signup-title">
   <button class="close" type="button" aria-label="Close sign-up" autofocus>×</button>
   <form action="/api/subscribe" method="post">
-    <img class="signup-logo" src="/signup-logo-3d.png" alt="" width="560" height="560">
+    <video class="signup-logo" src="/signup-logo-spin.mp4" poster="/signup-logo-spin.png" width="384" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
     <h2 id="signup-title">Join the Transmission Funk mailing list</h2>
     <p class="note signup-intro">Get early access, show announcements and news.</p>
     <div class="signup-fields">
@@ -464,11 +464,25 @@ try {
 } catch {
   // The popup can still open when browser storage is unavailable.
 }
-if (shouldShowSignup) dialog.showModal();
+const signupLogo = dialog.querySelector('.signup-logo');
+function updateSignupLogo() {
+  if (!dialog.open || reducedMotion.matches) {
+    signupLogo.pause();
+    return;
+  }
+  signupLogo.play().catch(() => {});
+}
+
+if (shouldShowSignup) {
+  dialog.showModal();
+  updateSignupLogo();
+}
+reducedMotion.addEventListener('change', updateSignupLogo);
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 const submitButton = form.querySelector('button[type="submit"]');
 
 dialog.addEventListener('close', () => {
+  signupLogo.pause();
   if (submitButton.disabled) return;
   form.reset();
   status.textContent = '';
