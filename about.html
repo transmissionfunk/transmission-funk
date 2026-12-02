@@ -51,11 +51,6 @@
         <img src="/about-slide-6.jpg" width="960" height="640" alt="People dancing under globe lights at a club night" hidden>
         <img src="/about-slide-7.jpg" width="1600" height="1067" alt="A club crowd beneath a Transmission Funk sign" hidden>
       </div>
-      <div class="about-slide-controls" hidden>
-        <button type="button" data-slide-step="-1" aria-label="Previous photo">←</button>
-        <span class="about-slide-count" aria-live="polite">1 / 4</span>
-        <button type="button" data-slide-step="1" aria-label="Next photo">→</button>
-      </div>
     </div>
     <p>lorem ipsum dolor sit amet consectetur adipiscing elit minim quas eum at quidem do maxime sed cumque proident libero id eum qui ad culpa ea facilis vel dolore nobis amet cum est accusamus facere nulla ipsum in dolor dolor aute fuga pariatur occaecat commodo qui laborum odio eiusmod fugiat dolor</p>
   </section>
@@ -84,18 +79,27 @@
 
 <script>
 const slides = [...document.querySelectorAll('.about-slides img')];
-const slideControls = document.querySelector('.about-slide-controls');
-const slideCount = document.querySelector('.about-slide-count');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentSlide = 0;
-slideControls.querySelectorAll('button').forEach(button => {
-  button.addEventListener('click', () => {
+let slideTimer;
+
+function updateSlideshow() {
+  window.clearInterval(slideTimer);
+  if (document.hidden || reducedMotion.matches) return;
+
+  slideTimer = window.setInterval(() => {
+    const nextSlide = (currentSlide + 1) % slides.length;
+    if (!slides[nextSlide].naturalWidth) return;
+
     slides[currentSlide].hidden = true;
-    currentSlide = (currentSlide + Number(button.dataset.slideStep) + slides.length) % slides.length;
-    slides[currentSlide].hidden = false;
-    slideCount.textContent = `${currentSlide + 1} / ${slides.length}`;
-  });
-});
-slideControls.hidden = false;
+    slides[nextSlide].hidden = false;
+    currentSlide = nextSlide;
+  }, 5000);
+}
+
+reducedMotion.addEventListener('change', updateSlideshow);
+document.addEventListener('visibilitychange', updateSlideshow);
+updateSlideshow();
 
 
 const mobileMenu = document.querySelector('.mobile-menu');

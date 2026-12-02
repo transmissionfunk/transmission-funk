@@ -296,19 +296,3 @@ main.home-main, main.contact-main {
   height: 100%;
   object-fit: contain;
 }
-.about-slide-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-.about-slide-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
