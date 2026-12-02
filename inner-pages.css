@@ -309,3 +309,7 @@ main.home-main, main.contact-main {
 .about-main {
   padding-block: clamp(48px, 6vw, 80px);
 }
+
+.about-page {
+  text-transform: uppercase;
+}
