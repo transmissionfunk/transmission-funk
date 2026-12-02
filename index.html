@@ -24,7 +24,7 @@
 }
 :root { color-scheme: dark; --pink: #ff60d3; --ink: #fcf7be; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #000000; color: var(--ink); font-family: "VCR OSD Mono", "Courier New", Courier, monospace; }
+body { text-transform: uppercase; margin: 0; background: #000000; color: var(--ink); font-family: "VCR OSD Mono", "Courier New", Courier, monospace; }
 main { min-height: 100svh; display: grid; justify-items: center; align-items: start; padding: 8px clamp(18px, 4vw, 56px) 40px; background: #000000; }
 .hero { display: grid; place-items: center; width: min(100%, 1160px); padding: 0 20px 24px; text-align: center; }
 .logo { display: block; width: min(100%, 525px); height: auto; mix-blend-mode: screen; margin: 0 auto; }
@@ -120,6 +120,8 @@ main { min-height: calc(100svh - 104px); }
 
 
 input, textarea, select, button { font-family: inherit; }
+button, input::placeholder, textarea::placeholder { text-transform: uppercase; }
+input, textarea, select { text-transform: none; }
 
 /* White outlined buttons with moving arrows. */
 .cta, #signup .cta, .nav-link {

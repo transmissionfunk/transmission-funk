@@ -5,7 +5,7 @@
 }
 :root { color-scheme: dark; --pink: #ff60d3; --ink: #fcf7be; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #09060d; color: var(--ink); font-family: "VCR OSD Mono", "Courier New", Courier, monospace; }
+body { text-transform: uppercase; margin: 0; background: #09060d; color: var(--ink); font-family: "VCR OSD Mono", "Courier New", Courier, monospace; }
 main { min-height: 100svh; display: grid; place-items: center; padding: clamp(18px, 4vw, 56px); background: radial-gradient(ellipse at 50% 30%, #28122e, transparent 65%); }
 .hero { display: grid; place-items: center; width: min(100%, 1160px); padding: clamp(30px, 5vw, 65px) 20px; text-align: center; }
 .logo { display: block; width: min(100%, 525px); height: auto; mix-blend-mode: screen; margin: -16px auto 0; }
@@ -74,6 +74,8 @@ main { min-height: calc(100svh - 104px); }
 
 
 input, textarea, select, button { font-family: inherit; }
+button, input::placeholder, textarea::placeholder { text-transform: uppercase; }
+input, textarea, select { text-transform: none; }
 
 /* White outlined buttons with moving arrows. */
 .cta, #open-signup, .nav-link {
@@ -308,8 +310,4 @@ main.home-main, main.contact-main {
 
 .about-main {
   padding-block: clamp(48px, 6vw, 80px);
-}
-
-.about-page {
-  text-transform: uppercase;
 }
