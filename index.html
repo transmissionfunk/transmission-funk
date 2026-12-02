@@ -302,7 +302,7 @@ main.home-main, main.contact-main {
 #signup input,
 #signup input:hover,
 #signup input:focus {
-  background: #09060d;
+  background: var(--signup-background);
   background-image: none;
   color: var(--signup-text);
   box-shadow: none;
@@ -312,8 +312,8 @@ main.home-main, main.contact-main {
 #signup input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--signup-text);
   caret-color: var(--signup-text);
-  -webkit-box-shadow: 0 0 0 1000px #09060d inset;
-  box-shadow: 0 0 0 1000px #09060d inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--signup-background) inset;
+  box-shadow: 0 0 0 1000px var(--signup-background) inset;
 }
 
 
