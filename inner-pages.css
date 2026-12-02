@@ -296,3 +296,8 @@ main.home-main, main.contact-main {
   height: 100%;
   object-fit: contain;
 }
+
+.about-copy {
+  display: grid;
+  gap: 1em;
+}
