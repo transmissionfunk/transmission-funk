@@ -277,3 +277,14 @@ main.home-main, main.contact-main {
   place-items: center;
   text-align: center;
 }
+
+.merch-content {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.merch-logo {
+  display: block;
+  width: min(270px, 100%, 30dvh);
+  height: auto;
+}

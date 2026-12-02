@@ -43,7 +43,10 @@
   </details>
 </header>
 <main class="contact-main merch-main" aria-label="Merch">
-  <p>merch coming soon</p>
+  <div class="merch-content">
+    <video class="merch-logo" src="/merch-logo-orange.mp4" poster="/merch-logo-orange.png" width="302" height="272" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <p>merch dropping 2027</p>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -68,6 +71,19 @@
 </footer>
 
 <script>
+const merchLogo = document.querySelector('.merch-logo');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function updateMerchLogo() {
+  if (reduceMotion.matches) {
+    merchLogo.pause();
+  } else {
+    merchLogo.play().catch(() => {});
+  }
+}
+updateMerchLogo();
+reduceMotion.addEventListener('change', updateMerchLogo);
+
+
 const mobileMenu = document.querySelector('.mobile-menu');
 document.addEventListener('click', event => {
   if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
