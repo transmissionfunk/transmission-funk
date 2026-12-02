@@ -301,3 +301,7 @@ main.home-main, main.contact-main {
   display: grid;
   gap: 1em;
 }
+
+.about-acts {
+  grid-column: 1 / -1;
+}
