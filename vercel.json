@@ -63,6 +63,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "archive-posters/*.png",
+      "use": "@vercel/static"
+    },
+    {
       "src": "*.{html,css,svg,ico,png,jpeg,jpg,mp4,ttf}",
       "use": "@vercel/static"
     }
