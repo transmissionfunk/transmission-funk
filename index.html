@@ -294,16 +294,15 @@ main.home-main, main.contact-main {
 }
 
 #signup input:focus {
-  outline: 1px solid #ffffff;
+  outline: 1px solid var(--signup-text);
   outline-offset: 2px;
-  border-color: #ffffff;
   box-shadow: none;
 }
 
 #signup input,
 #signup input:hover,
 #signup input:focus {
-  background: var(--signup-background);
+  background: #09060d;
   background-image: none;
   color: var(--signup-text);
   box-shadow: none;
@@ -313,15 +312,15 @@ main.home-main, main.contact-main {
 #signup input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--signup-text);
   caret-color: var(--signup-text);
-  -webkit-box-shadow: 0 0 0 1000px var(--signup-background) inset;
-  box-shadow: 0 0 0 1000px var(--signup-background) inset;
+  -webkit-box-shadow: 0 0 0 1000px #09060d inset;
+  box-shadow: 0 0 0 1000px #09060d inset;
 }
 
 
 #signup input,
 #signup input:hover,
 #signup input:focus {
-  border: 1px solid #ffffff;
+  border: 1px solid var(--signup-background);
 }
 
 #signup input::placeholder {
@@ -333,12 +332,12 @@ main.home-main, main.contact-main {
   width: 100%;
   min-height: 48px;
   margin-top: 4px;
-  background: #09060d;
-  color: var(--signup-text);
+  background: var(--signup-text);
+  color: #09060d;
 }
 #signup .cta:hover, #signup .cta:focus-visible {
-  background: #09060d;
-  color: var(--signup-text);
+  background: var(--signup-text);
+  color: #09060d;
 }
 #signup [role="status"]:empty { display: none; }
 
