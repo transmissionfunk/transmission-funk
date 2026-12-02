@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/events.html",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -27,6 +32,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/events",
+      "destination": "/events.html"
+    },
     {
       "source": "/about",
       "destination": "/about.html"
