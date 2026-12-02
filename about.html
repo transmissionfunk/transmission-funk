@@ -48,10 +48,10 @@
   <section class="contact-content about-layout" aria-label="About">
     <div class="about-slideshow" role="group" aria-label="Transmission Funk event photos">
       <div class="about-slides">
-        <img src="/about-slide-4.jpg" width="1600" height="1066" alt="A crowd at a Transmission Funk event beneath a brick arch">
-        <img src="/about-slide-1.jpg" width="1600" height="1071" alt="A crowd beneath rows of international flags" hidden>
-        <img src="/about-slide-6.jpg" width="960" height="640" alt="People dancing under globe lights at a club night" hidden>
-        <img src="/about-slide-7.jpg" width="1600" height="1067" alt="A club crowd beneath a Transmission Funk sign" hidden>
+        <img class="is-current" src="/about-slide-4.jpg" width="1600" height="1066" alt="A crowd at a Transmission Funk event beneath a brick arch">
+        <img src="/about-slide-1.jpg" width="1600" height="1071" alt="A crowd beneath rows of international flags" aria-hidden="true">
+        <img src="/about-slide-6.jpg" width="960" height="640" alt="People dancing under globe lights at a club night" aria-hidden="true">
+        <img src="/about-slide-7.jpg" width="1600" height="1067" alt="A club crowd beneath a Transmission Funk sign" aria-hidden="true">
       </div>
     </div>
     <div class="about-copy">
@@ -108,8 +108,10 @@ function updateSlideshow() {
     const nextSlide = (currentSlide + 1) % slides.length;
     if (!slides[nextSlide].naturalWidth) return;
 
-    slides[currentSlide].hidden = true;
-    slides[nextSlide].hidden = false;
+    slides[currentSlide].classList.remove('is-current');
+    slides[currentSlide].setAttribute('aria-hidden', 'true');
+    slides[nextSlide].classList.add('is-current');
+    slides[nextSlide].removeAttribute('aria-hidden');
     currentSlide = nextSlide;
   }, 3000);
 }

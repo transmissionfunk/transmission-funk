@@ -297,11 +297,6 @@ main.home-main, main.contact-main {
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
 }
-.about-slides img:not([hidden]) {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 @media (max-width: 680px) {
   .about-layout { grid-template-columns: minmax(0, 1fr); }
 }
@@ -323,11 +318,23 @@ main.home-main, main.contact-main {
 }
 
 .about-slides {
+  position: relative;
   aspect-ratio: 3 / 2;
 }
-.about-slides img:not([hidden]) {
+.about-slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 650ms ease-in-out;
+}
+.about-slides img.is-current {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-slides img { transition: none; }
 }
 
 .about-copy {
