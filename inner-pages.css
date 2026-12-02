@@ -272,3 +272,8 @@ main.home-main, main.contact-main {
 @media (max-width: 680px) {
   .about-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.merch-main {
+  place-items: center;
+  text-align: center;
+}
