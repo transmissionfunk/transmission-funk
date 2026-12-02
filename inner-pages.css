@@ -288,6 +288,8 @@ main.home-main, main.contact-main {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
 }
 
 .about-layout {
