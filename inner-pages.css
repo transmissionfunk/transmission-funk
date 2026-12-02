@@ -264,7 +264,7 @@ main.home-main, main.contact-main {
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
 }
-.about-photo {
+.about-slides img:not([hidden]) {
   display: block;
   width: 100%;
   height: auto;
@@ -287,4 +287,28 @@ main.home-main, main.contact-main {
   display: block;
   width: min(270px, 100%, 30dvh);
   height: auto;
+}
+
+.about-slides {
+  aspect-ratio: 3 / 2;
+}
+.about-slides img:not([hidden]) {
+  height: 100%;
+  object-fit: contain;
+}
+.about-slide-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.about-slide-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
 }
