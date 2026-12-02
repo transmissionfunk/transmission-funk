@@ -1,6 +1,11 @@
+@font-face {
+  font-family: "VCR OSD Mono";
+  src: url("/vcr-osd-mono.ttf") format("truetype");
+  font-display: swap;
+}
 :root { color-scheme: dark; --pink: #ff60d3; --ink: #fcf7be; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #09060d; color: var(--ink); font-family: "Courier New", Courier, monospace; }
+body { margin: 0; background: #09060d; color: var(--ink); font-family: "VCR OSD Mono", "Courier New", Courier, monospace; }
 main { min-height: 100svh; display: grid; place-items: center; padding: clamp(18px, 4vw, 56px); background: radial-gradient(ellipse at 50% 30%, #28122e, transparent 65%); }
 .hero { display: grid; place-items: center; width: min(100%, 1160px); padding: clamp(30px, 5vw, 65px) 20px; text-align: center; }
 .logo { display: block; width: min(100%, 525px); height: auto; mix-blend-mode: screen; margin: -16px auto 0; }

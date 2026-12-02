@@ -54,7 +54,7 @@
       "use": "@vercel/node"
     },
     {
-      "src": "*.{html,css,svg,ico,png,jpeg,jpg,mp4}",
+      "src": "*.{html,css,svg,ico,png,jpeg,jpg,mp4,ttf}",
       "use": "@vercel/static"
     }
   ]

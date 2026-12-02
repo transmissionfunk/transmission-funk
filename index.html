@@ -7,9 +7,14 @@
 <title>TransmissionFunk</title>
 <link rel="canonical" href="https://www.transmissionfunk.co.uk/">
 <style>
+@font-face {
+  font-family: "VCR OSD Mono";
+  src: url("/vcr-osd-mono.ttf") format("truetype");
+  font-display: swap;
+}
 :root { color-scheme: dark; --pink: #ff60d3; --ink: #fcf7be; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #000000; color: var(--ink); font-family: "Courier New", Courier, monospace; }
+body { margin: 0; background: #000000; color: var(--ink); font-family: "VCR OSD Mono", "Courier New", Courier, monospace; }
 main { min-height: 100svh; display: grid; justify-items: center; align-items: start; padding: 8px clamp(18px, 4vw, 56px) 40px; background: #000000; }
 .hero { display: grid; place-items: center; width: min(100%, 1160px); padding: 0 20px 24px; text-align: center; }
 .logo { display: block; width: min(100%, 525px); height: auto; mix-blend-mode: screen; margin: 0 auto; }
