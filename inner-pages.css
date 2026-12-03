@@ -367,7 +367,7 @@ main.home-main, main.contact-main {
   grid-column: 1 / -1;
   justify-self: center;
   display: block;
-  width: min(100%, 420px);
+  width: min(80%, 320px);
   height: auto;
   aspect-ratio: 60 / 23;
   object-fit: cover;
