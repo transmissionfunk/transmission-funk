@@ -313,6 +313,7 @@ main.home-main, main.contact-main {
   max-height: calc(100dvh - 28px);
   border-radius: 14px;
 }
+#signup:focus { outline: none; }
 #signup .signup-header {
   display: grid;
   justify-items: center;
@@ -385,6 +386,10 @@ main.home-main, main.contact-main {
   box-shadow: none;
   background: var(--signup-text);
   color: #09060d;
+}
+#signup .cta:focus-visible {
+  outline: 2px solid var(--signup-text);
+  outline-offset: 2px;
 }
 #signup [role="status"]:empty { display: none; }
 
