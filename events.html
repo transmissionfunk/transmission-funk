@@ -18,6 +18,25 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Transmission Funk wordmark on a black background">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+.event-countdown { width: min(100%, 480px); }
+.event-countdown h1 { font-size: clamp(1rem, 4vw, 1.4rem); }
+.event-countdown time { color: #ccc; }
+.countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 24px;
+  padding: clamp(10px, 3vw, 20px) 6px;
+  border: 1px solid #8180ff;
+  border-radius: 10px;
+  background: repeating-linear-gradient(0deg, #08082a 0 2px, #050513 2px 4px);
+  box-shadow: 0 0 18px #0302fb, inset 0 0 18px #0302fb80;
+}
+.countdown-clock strong { display: block; font-size: clamp(1.5rem, 8vw, 3rem); line-height: 1.1; color: #f4f3ff; text-shadow: 0 0 10px #0302fb; }
+.countdown-clock small { font-size: clamp(.65rem, 2.5vw, .875rem); }
+.countdown-clock[hidden] { display: none; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -45,9 +64,16 @@
   </details>
 </header>
 <main class="contact-main merch-main" aria-label="Events">
-  <video class="events-loading" width="736" height="414" muted loop playsinline preload="none" poster="/events-loading.png" aria-label="Events loading animation">
-    <source src="/events-loading.mp4" type="video/mp4">
-  </video>
+  <section class="event-countdown" aria-labelledby="announcement-title">
+    <h1 id="announcement-title">First Transmission Funk event announcement</h1>
+    <time datetime="2027-01-31T00:00:00Z">31 January 2027</time>
+    <div class="countdown-clock" role="timer" aria-label="Time until the event announcement" hidden>
+      <div><strong data-countdown>00</strong><small>Days</small></div>
+      <div><strong data-countdown>00</strong><small>Hours</small></div>
+      <div><strong data-countdown>00</strong><small>Minutes</small></div>
+      <div><strong data-countdown>00</strong><small>Seconds</small></div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -78,17 +104,30 @@
 </footer>
 
 <script>
-const loadingVideo = document.querySelector('.events-loading');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function updateLoadingVideo() {
-  if (reduceMotion.matches) {
-    loadingVideo.pause();
-  } else {
-    loadingVideo.play().catch(() => {});
+const countdown = document.querySelector('.countdown-clock');
+const digits = countdown.querySelectorAll('[data-countdown]');
+const deadline = Date.parse(document.querySelector('.event-countdown time').dateTime);
+let countdownInterval;
+
+function updateCountdown() {
+  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const remaining = [
+    Math.floor(seconds / 86400),
+    Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60,
+    seconds % 60
+  ];
+  digits.forEach((digit, index) => {
+    digit.textContent = String(remaining[index]).padStart(2, '0');
+  });
+  if (seconds === 0) {
+    clearInterval(countdownInterval);
   }
 }
-updateLoadingVideo();
-reduceMotion.addEventListener('change', updateLoadingVideo);
+
+countdownInterval = setInterval(updateCountdown, 1000);
+updateCountdown();
+countdown.hidden = false;
 
 const mobileMenu = document.querySelector('.mobile-menu');
 document.addEventListener('click', event => {
