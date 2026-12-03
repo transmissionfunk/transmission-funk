@@ -20,13 +20,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 .event-countdown { width: min(100%, 480px); }
-.event-countdown h1 { font-size: clamp(1rem, 4vw, 1.4rem); }
-.event-countdown time { color: #ccc; }
 .countdown-clock {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
-  margin-top: 24px;
   padding: clamp(10px, 3vw, 20px) 6px;
   border: 1px solid #8180ff;
   border-radius: 10px;
@@ -64,16 +61,14 @@
   </details>
 </header>
 <main class="contact-main merch-main" aria-label="Events">
-  <section class="event-countdown" aria-labelledby="announcement-title">
-    <h1 id="announcement-title">First Transmission Funk event announcement</h1>
-    <time datetime="2027-01-31T00:00:00Z">31 January 2027</time>
+  <div class="event-countdown">
     <div class="countdown-clock" role="timer" aria-label="Time until the event announcement" hidden>
       <div><strong data-countdown>00</strong><small>Days</small></div>
       <div><strong data-countdown>00</strong><small>Hours</small></div>
       <div><strong data-countdown>00</strong><small>Minutes</small></div>
       <div><strong data-countdown>00</strong><small>Seconds</small></div>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -106,7 +101,7 @@
 <script>
 const countdown = document.querySelector('.countdown-clock');
 const digits = countdown.querySelectorAll('[data-countdown]');
-const deadline = Date.parse(document.querySelector('.event-countdown time').dateTime);
+const deadline = Date.parse('2027-01-31T00:00:00Z');
 let countdownInterval;
 
 function updateCountdown() {
