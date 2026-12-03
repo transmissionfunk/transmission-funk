@@ -336,6 +336,16 @@ main.home-main, main.contact-main {
 .about-slides img.is-current {
   opacity: 1;
 }
+.about-slides:has(img.is-current:not(.has-watermark))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/tf-logo-glitch-cream.png") no-repeat center 106% / 16% auto;
+  mix-blend-mode: screen;
+  filter: grayscale(1);
+  opacity: .85;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .about-slides img { transition: none; }
 }
