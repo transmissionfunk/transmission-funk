@@ -526,7 +526,7 @@ const status = dialog.querySelector('[role="status"]');
 
 let shouldShowSignup = true;
 try {
-  shouldShowSignup = sessionStorage.getItem('tfSignupShown') !== 'true';
+  shouldShowSignup = window.location.hash === '#signup' || sessionStorage.getItem('tfSignupShown') !== 'true';
   if (shouldShowSignup) sessionStorage.setItem('tfSignupShown', 'true');
 } catch {
   // The popup can still open when browser storage is unavailable.

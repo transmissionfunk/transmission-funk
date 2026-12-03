@@ -33,6 +33,20 @@
 .countdown-clock strong { display: block; font-size: clamp(1.5rem, 8vw, 3rem); line-height: 1.1; color: #fcf7be; text-shadow: 0 0 10px #0302fb; }
 .countdown-clock small { font-size: clamp(.65rem, 2.5vw, .875rem); }
 .countdown-clock[hidden] { display: none; }
+.event-subscribe {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 8px 24px;
+  border: 1px solid #8180ff;
+  border-radius: 8px;
+  background: #0302fb;
+  color: #fcf7be;
+  text-decoration: none;
+}
+.event-subscribe:hover { box-shadow: 0 0 14px #0302fb; }
+.event-subscribe:focus-visible { outline: 2px solid #fcf7be; outline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -68,6 +82,7 @@
       <div><strong data-countdown>00</strong><small>Minutes</small></div>
       <div><strong data-countdown>00</strong><small>Seconds</small></div>
     </div>
+    <a class="event-subscribe" href="/#signup">Subscribe</a>
   </div>
 </main>
 
