@@ -307,6 +307,8 @@ main.home-main, main.contact-main {
   text-align: center;
 }
 
+.events-loading { display: block; width: min(100%, 736px); height: auto; }
+
 .merch-content {
   display: grid;
   justify-items: center;

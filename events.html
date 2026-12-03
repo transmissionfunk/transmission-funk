@@ -45,7 +45,9 @@
   </details>
 </header>
 <main class="contact-main merch-main" aria-label="Events">
-  <p>incoming..</p>
+  <video class="events-loading" width="736" height="414" muted loop playsinline preload="none" poster="/events-loading.png" aria-label="Events loading animation">
+    <source src="/events-loading.mp4" type="video/mp4">
+  </video>
 </main>
 
 <footer class="site-footer">
@@ -76,6 +78,18 @@
 </footer>
 
 <script>
+const loadingVideo = document.querySelector('.events-loading');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function updateLoadingVideo() {
+  if (reduceMotion.matches) {
+    loadingVideo.pause();
+  } else {
+    loadingVideo.play().catch(() => {});
+  }
+}
+updateLoadingVideo();
+reduceMotion.addEventListener('change', updateLoadingVideo);
+
 const mobileMenu = document.querySelector('.mobile-menu');
 document.addEventListener('click', event => {
   if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
