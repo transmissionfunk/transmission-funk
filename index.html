@@ -517,7 +517,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function enableTVSound() {
   if (reducedMotion.matches) return;
   animation.muted = false;
-  animation.controls = true;
   animation.play().catch(() => { animation.muted = true; });
 }
 
@@ -531,12 +530,11 @@ async function updateAnimation() {
   animation.muted = false;
   try {
     await animation.play();
-    animation.controls = true;
   } catch {
     if (reducedMotion.matches) return;
     animation.muted = true;
     document.addEventListener('click', enableTVSound, { capture: true, once: true });
-    animation.play().catch(() => { animation.controls = true; });
+    animation.play().catch(() => {});
   }
 }
 
