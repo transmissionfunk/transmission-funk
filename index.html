@@ -428,22 +428,6 @@ main.home-main {
 }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=cream">
-<style>
-.tv-sound {
-  margin-top: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  background: #000;
-  color: #fcf7be;
-  font: inherit;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.tv-sound:hover, .tv-sound[aria-pressed="true"] { color: #f0793a; }
-.tv-sound:focus-visible { outline-color: #fcf7be; }
-</style>
 </head>
 <body>
 <header class="site-header">
@@ -476,7 +460,6 @@ main.home-main {
       <source src="TF_TV_V1_cream_crt.mp4" type="video/mp4">
       <img src="logo.jpeg" width="508" height="336" alt="TransmissionFunk">
     </video>
-    <button class="tv-sound" type="button" aria-pressed="false" hidden>TV sound</button>
   </section>
 </main>
 
@@ -529,29 +512,31 @@ main.home-main {
 </dialog>
 <script>
 const animation = document.querySelector('.hero video.logo');
-const tvSound = document.querySelector('.tv-sound');
-
-function updateSoundButton() {
-  tvSound.setAttribute('aria-pressed', String(!animation.muted && animation.volume > 0));
-}
-
-tvSound.addEventListener('click', () => {
-  animation.muted = tvSound.getAttribute('aria-pressed') === 'true';
-  if (!animation.muted && animation.volume === 0) animation.volume = 1;
-  if (!animation.muted) {
-    animation.play().catch(() => { animation.muted = true; });
-  }
-  updateSoundButton();
-});
-animation.addEventListener('volumechange', updateSoundButton);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function updateAnimation() {
-  tvSound.hidden = reducedMotion.matches;
+function enableTVSound() {
+  if (reducedMotion.matches) return;
+  animation.muted = false;
+  animation.controls = true;
+  animation.play().catch(() => { animation.muted = true; });
+}
+
+async function updateAnimation() {
+  document.removeEventListener('click', enableTVSound, true);
   if (reducedMotion.matches) {
     animation.pause();
-  } else {
-    animation.play().then(() => { animation.controls = false; }).catch(() => { animation.controls = true; });
+    return;
+  }
+
+  animation.muted = false;
+  try {
+    await animation.play();
+    animation.controls = true;
+  } catch {
+    if (reducedMotion.matches) return;
+    animation.muted = true;
+    document.addEventListener('click', enableTVSound, { capture: true, once: true });
+    animation.play().catch(() => { animation.controls = true; });
   }
 }
 
