@@ -277,6 +277,7 @@ main.home-main, main.contact-main {
 }
 
 .archive-gallery {
+  margin-block-start: clamp(24px, 4vw, 48px);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   align-items: start;
