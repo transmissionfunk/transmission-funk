@@ -428,6 +428,7 @@ main.home-main {
 }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=cream">
+<style>.tv-signup-status:empty { display: none; }</style>
 </head>
 <body>
 <header class="site-header">
@@ -460,6 +461,7 @@ main.home-main {
       <source src="TF_TV_V1_cream_crt.mp4" type="video/mp4">
       <img src="logo.jpeg" width="508" height="336" alt="TransmissionFunk">
     </video>
+    <p class="note tv-signup-status" role="status"></p>
   </section>
 </main>
 
@@ -511,18 +513,19 @@ main.home-main {
   </form>
 </dialog>
 <script>
+const dialog = document.querySelector('#signup');
 const animation = document.querySelector('.hero video.logo');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function enableTVSound() {
-  if (reducedMotion.matches) return;
+  if (dialog.open || reducedMotion.matches) return;
   animation.muted = false;
   animation.play().catch(() => { animation.muted = true; });
 }
 
 async function updateAnimation() {
   document.removeEventListener('click', enableTVSound, true);
-  if (reducedMotion.matches) {
+  if (dialog.open || reducedMotion.matches) {
     animation.pause();
     return;
   }
@@ -531,7 +534,7 @@ async function updateAnimation() {
   try {
     await animation.play();
   } catch {
-    if (reducedMotion.matches) return;
+    if (dialog.open || reducedMotion.matches) return;
     animation.muted = true;
     document.addEventListener('click', enableTVSound, { capture: true, once: true });
     animation.play().catch(() => {});
@@ -539,9 +542,8 @@ async function updateAnimation() {
 }
 
 reducedMotion.addEventListener('change', updateAnimation);
-updateAnimation();
 
-const dialog = document.querySelector('#signup');
+
 const form = dialog.querySelector('form');
 const status = dialog.querySelector('[role="status"]');
 
@@ -565,8 +567,19 @@ if (shouldShowSignup) {
   dialog.showModal();
   updateSignupLogo();
 }
+updateAnimation();
 reducedMotion.addEventListener('change', updateSignupLogo);
-dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+
+function dismissSignup() {
+  dialog.close();
+  updateAnimation();
+}
+
+dialog.querySelector('.close').addEventListener('click', dismissSignup);
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissSignup();
+});
 const submitButton = form.querySelector('button[type="submit"]');
 
 dialog.addEventListener('close', () => {
@@ -592,7 +605,9 @@ form.addEventListener('submit', async event => {
     const result = await response.json();
     if (response.ok && result.ok) {
       form.reset();
-      status.textContent = 'Thanks for signing up. If you’re new to the list, check your inbox to confirm.';
+      if (dialog.open) dismissSignup();
+      document.querySelector('.tv-signup-status').textContent =
+        'Thanks for signing up. If you’re new to the list, check your inbox to confirm.';
     } else {
       status.textContent = result.message || 'Couldn’t submit your signup. Please try again.';
     }
