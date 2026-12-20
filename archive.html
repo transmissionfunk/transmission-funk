@@ -18,6 +18,23 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Transmission Funk wordmark on a black background">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+img, video, audio {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+<script>
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, event => {
+    if (event.target instanceof Element && event.target.closest('img, video, audio')) {
+      event.preventDefault();
+    }
+  }, true);
+}
+</script>
 </head>
 <body>
 <header class="site-header">

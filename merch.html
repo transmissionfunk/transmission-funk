@@ -18,6 +18,23 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Transmission Funk wordmark on a black background">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+img, video, audio {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+<script>
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, event => {
+    if (event.target instanceof Element && event.target.closest('img, video, audio')) {
+      event.preventDefault();
+    }
+  }, true);
+}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -46,7 +63,7 @@
 </header>
 <main class="contact-main merch-main" aria-label="Merch">
   <div class="merch-content">
-    <video class="merch-logo" src="/merch-logo-orange-wider-gaps.mp4" poster="/merch-logo-orange-wider-gaps.png" width="302" height="272" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video controlslist="nodownload" class="merch-logo" src="/merch-logo-orange-wider-gaps.mp4" poster="/merch-logo-orange-wider-gaps.png" width="302" height="272" muted loop playsinline preload="none" aria-hidden="true"></video>
     <p>merch dropping 2027</p>
   </div>
 </main>

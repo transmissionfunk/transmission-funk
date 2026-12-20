@@ -429,6 +429,23 @@ main.home-main {
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=cream">
 <style>.tv-signup-status:empty { display: none; }</style>
+<style>
+img, video, audio {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+<script>
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, event => {
+    if (event.target instanceof Element && event.target.closest('img, video, audio')) {
+      event.preventDefault();
+    }
+  }, true);
+}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -457,7 +474,7 @@ main.home-main {
 </header>
 <main class="home-main">
   <section class="hero" aria-label="TransmissionFunk">
-    <video class="logo" width="1080" height="1350" poster="tf-tv-poster-cream.jpg" preload="auto" muted loop playsinline aria-label="Transmission Funk TV animation">
+    <video controlslist="nodownload" class="logo" width="1080" height="1350" poster="tf-tv-poster-cream.jpg" preload="auto" muted loop playsinline aria-label="Transmission Funk TV animation">
       <source src="TF_TV_V1_cream_crt.mp4" type="video/mp4">
       <img src="logo.jpeg" width="508" height="336" alt="TransmissionFunk">
     </video>
@@ -495,7 +512,7 @@ main.home-main {
 <dialog id="signup" aria-labelledby="signup-title">
   <button class="close" type="button" aria-label="Close sign-up" autofocus>×</button>
   <header class="signup-header">
-    <video class="signup-logo" src="/signup-logo-orange-wider-gaps.mp4" poster="/signup-logo-orange-wider-gaps.png" width="302" height="272" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video controlslist="nodownload" class="signup-logo" src="/signup-logo-orange-wider-gaps.mp4" poster="/signup-logo-orange-wider-gaps.png" width="302" height="272" muted loop playsinline preload="none" aria-hidden="true"></video>
     <h2 id="signup-title">Join the Transmission Funk mailing list</h2>
     <p class="note signup-intro">Get early access, show announcements and news.</p>
   </header>
