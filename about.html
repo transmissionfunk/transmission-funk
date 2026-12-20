@@ -148,6 +148,8 @@ function updateWordmark() {
   if (reducedMotion.matches) {
     wordmark.pause();
   } else {
+    wordmark.defaultPlaybackRate = 0.75;
+    wordmark.playbackRate = 0.75;
     wordmark.play().catch(() => {});
   }
 }
