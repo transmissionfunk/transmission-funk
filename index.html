@@ -626,10 +626,21 @@ form.addEventListener('submit', async event => {
     });
     const result = await response.json();
     if (response.ok && result.ok) {
+      if (result.formUrl) {
+        const link = document.createElement('a');
+        link.href = result.formUrl;
+        link.textContent = 'Open the Mailchimp sign-up form';
+        link.style.cssText = 'color:inherit;text-decoration:underline';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        status.replaceChildren('Already subscribed? No further action needed. Still waiting for confirmation or rejoining? ', link);
+        if (dialog.open) link.focus();
+        return;
+      }
       form.reset();
       if (dialog.open) dismissSignup();
       document.querySelector('.tv-signup-status').textContent =
-        'Thanks for signing up. If you’re new to the list, check your inbox to confirm.';
+        'Check your inbox and spam folder for a confirmation link. Click it to finish signing up.';
     } else {
       status.textContent = result.message || 'Couldn’t submit your signup. Please try again.';
     }

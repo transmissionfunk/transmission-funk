@@ -48,39 +48,63 @@ module.exports = async function subscribe(req, res) {
     return res.status(503).json({ message: 'Signups are temporarily unavailable. Please try again later.' });
   }
 
+  const list = `https://${region}.api.mailchimp.com/3.0/lists/757ea37a97`;
+  const signal = AbortSignal.timeout(9000);
+  const request = (path, method = 'GET', body) => fetch(list + path, {
+    method, signal, redirect: 'error',
+    headers: {
+      Authorization: 'Basic ' + Buffer.from('transmissionfunk:' + key).toString('base64'),
+      'Content-Type': 'application/json',
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  // Only expose the public hosted form. Never return a member record or raw error.
+  async function hostedForm() {
+    const response = await request('?fields=subscribe_url_long');
+    if (!response.ok) throw new Error('Hosted form unavailable');
+    const url = new URL((await response.json()).subscribe_url_long);
+    if (url.protocol !== 'https:' || !url.hostname.endsWith('.list-manage.com')) {
+      throw new Error('Unexpected signup URL');
+    }
+    return url.href;
+  }
+
   try {
-    const result = await fetch(`https://${region}.api.mailchimp.com/3.0/lists/757ea37a97/members`, {
-      method: 'POST',
-      headers: {
-        Authorization: 'Basic ' + Buffer.from('transmissionfunk:' + key).toString('base64'),
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email_address: address, status: 'pending', merge_fields: mergeFields }),
-      signal: AbortSignal.timeout(8000),
+    const result = await request('/members', 'POST', {
+      email_address: address, status: 'pending', merge_fields: mergeFields,
     });
     const detail = await result.json().catch(() => null);
-    let outcome = 'rejected';
-    if (result.ok) {
-      const states = ['pending', 'subscribed', 'unsubscribed', 'cleaned', 'transactional'];
-      outcome = states.includes(detail?.status) ? detail.status : 'accepted_unknown';
-    } else if (detail?.title === 'Member Exists') {
-      outcome = 'member_exists';
-    } else if (detail?.title === 'Forgotten Email Not Subscribed' ||
-               /permanently deleted/i.test(detail?.detail || '')) {
-      outcome = 'previously_deleted';
-    } else if (detail?.title === 'Invalid Resource') {
-      outcome = 'invalid_resource';
-    } else if (detail?.title === 'Member In Compliance State') {
-      outcome = 'compliance_restriction';
-    } else if ([401, 403].includes(result.status)) {
-      outcome = 'access_denied';
-    } else if (result.status === 429) {
-      outcome = 'rate_limited';
-    }
-    logSignup(outcome, result.status);
-    if (result.ok || (result.status === 400 && detail?.title === 'Member Exists')) {
+    if (result.ok && detail?.status === 'pending') {
+      logSignup('pending', result.status);
       return res.status(200).json({ ok: true });
     }
+
+    const duplicate = result.status === 400 && detail?.title === 'Member Exists';
+    const restricted = ['Forgotten Email Not Subscribed', 'Member In Compliance State'].includes(detail?.title)
+      || /permanently deleted/i.test(detail?.detail || '');
+    if (duplicate || restricted || result.ok) {
+      if (duplicate) {
+        // Mailchimp's documented member identifier. Do not log the address or identifier.
+        const id = require('node:crypto').createHash('md5').update(address.toLowerCase()).digest('hex');
+        const path = '/members/' + id;
+        const lookup = await request(path + '?fields=status');
+        const state = lookup.ok ? (await lookup.json()).status : null;
+        const known = ['subscribed','unsubscribed','pending','cleaned','transactional','archived'];
+        logSignup(known.includes(state) ? 'existing_' + state : 'lookup_unavailable', lookup.status);
+        // Never overwrite profile fields, opt someone in, or reset an unsubscribe.
+        if (state === 'pending') {
+          const retry = await request(path, 'PATCH', { status: 'pending' });
+          const data = await retry.json().catch(() => null);
+          logSignup(retry.ok && data?.status === 'pending' ? 'pending_rerequested' : 'retry_declined', retry.status);
+        }
+      } else {
+        logSignup(restricted ? 'restricted_contact' : 'unexpected_state', result.status);
+      }
+      return res.status(200).json({ ok: true, formUrl: await hostedForm() });
+    }
+    logSignup(result.status === 429 ? 'rate_limited' : result.status === 401 || result.status === 403
+      ? 'access_denied' : detail?.title === 'Invalid Resource' ? 'invalid_resource' : 'rejected', result.status);
   } catch (error) {
     logSignup(error?.name === 'TimeoutError' ? 'timeout' : 'network_error');
   }
