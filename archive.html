@@ -35,6 +35,44 @@ for (const type of ['contextmenu', 'dragstart']) {
   }, true);
 }
 </script>
+<style>
+.archive-gallery button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+html:has(#poster-viewer[open]) { overflow: hidden; }
+#poster-viewer {
+  width: 96vw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+}
+#poster-viewer::backdrop { background: rgba(0, 0, 0, .92); }
+#poster-viewer img {
+  display: block;
+  width: 96vw;
+  height: calc(100vh - 112px);
+  height: calc(100dvh - 112px);
+  object-fit: contain;
+  cursor: zoom-out;
+}
+#poster-viewer button {
+  position: fixed;
+  top: 6px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: 36px/1 sans-serif;
+  cursor: pointer;
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -164,7 +202,28 @@ for (const type of ['contextmenu', 'dragstart']) {
   </nav>
 </footer>
 
+<dialog id="poster-viewer" aria-label="Enlarged poster">
+  <button type="button" aria-label="Close poster" autofocus>×</button>
+  <img alt="">
+</dialog>
 <script>
+const viewer = document.querySelector('#poster-viewer');
+const preview = viewer.querySelector('img');
+document.querySelectorAll('.archive-gallery img').forEach(poster => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Enlarge ' + poster.alt);
+  button.setAttribute('aria-haspopup', 'dialog');
+  poster.replaceWith(button);
+  button.append(poster);
+  button.addEventListener('click', () => {
+    preview.alt = poster.alt;
+    preview.src = poster.currentSrc || poster.src;
+    viewer.showModal();
+  });
+});
+viewer.addEventListener('click', () => viewer.close());
+
 const mobileMenu = document.querySelector('.mobile-menu');
 document.addEventListener('click', event => {
   if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
