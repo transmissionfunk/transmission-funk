@@ -43,7 +43,7 @@ function watchMedia(query, handler) {
   else query.addListener(handler);
 }
 </script>
-</head>
+<style>.contact-grid{display:block;text-align:center}.contact-grid .contact-animation{width:100%;max-width:532px;margin:auto}.contact-animation a{display:inline-block;margin-top:12px;font-size:clamp(13px,3.6vw,16px)}</style></head>
 <body>
 <header class="site-header">
   <a class="brand" href="/" aria-label="Transmission Funk home"><img src="tf-logo-glitch-cream.png" alt="Transmission Funk" width="720" height="720"></a>
@@ -76,19 +76,8 @@ function watchMedia(query, handler) {
         <video controlslist="nodownload" id="dancing-video" poster="/dance.jpg" width="532" height="350" preload="auto" muted loop playsinline controls aria-label="Transmission Funk dancing animation">
           <source src="contact-dancing-five-colour-vhs.mp4" type="video/mp4">
         </video>
+<a href="mailto:info@transmissionfunk.co.uk">info@transmissionfunk.co.uk</a>
       </div>
-      <form class="contact-form" id="enquiry-form" action="mailto:transmissionfunk@gmail.com" method="post" enctype="text/plain">
-        <label for="name">Name</label>
-        <input id="name" name="name" autocomplete="name" maxlength="150" required>
-        <label for="contact-email">Email address</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-        <label for="phone">Phone number</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" maxlength="3000" required></textarea>
-        <button class="cta" type="submit">Send <span class="button-arrow" aria-hidden="true">→</span></button>
-        <p class="note" role="status" id="enquiry-status"></p>
-      </form>
     </div>
   </section>
 </main>
@@ -125,16 +114,6 @@ function watchMedia(query, handler) {
   </nav>
 </footer>
 
-<script>
-document.querySelector('#enquiry-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-  const details = new FormData(this);
-  const subject = 'Transmission Funk enquiry from ' + details.get('name');
-  const body = 'Name: ' + details.get('name') + '\nEmail: ' + details.get('email') + '\nPhone: ' + (details.get('phone') || 'Not provided') + '\n\n' + details.get('message');
-  window.location.href = 'mailto:transmissionfunk@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  document.querySelector('#enquiry-status').textContent = 'Send the enquiry from your email app. You can also email transmissionfunk@gmail.com directly.';
-});
-</script>
 <script>
 const glassMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
