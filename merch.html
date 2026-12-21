@@ -37,6 +37,28 @@ for (const type of ['contextmenu', 'dragstart']) {
   }, true);
 }
 </script>
+<script>
+function watchMedia(query, handler) {
+  if (query.addEventListener) query.addEventListener('change', handler);
+  else query.addListener(handler);
+}
+function startLogo() {
+  const logo = document.querySelector('.merch-logo');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const still = logo.src;
+  const loop = new Image();
+  function update() {
+    if (motion.matches) logo.src = still;
+    else if (!loop.src) loop.src = '/merch-loop.webp';
+    else if (loop.complete && loop.naturalWidth) logo.src = loop.src;
+  }
+  loop.onload = update;
+  watchMedia(motion, update);
+  update();
+  return update;
+}
+</script>
+<style>@supports not (height: 1dvh) { .merch-logo { width:min(270px,100%,30vh); } }</style>
 </head>
 <body>
 <header class="site-header">
@@ -65,7 +87,7 @@ for (const type of ['contextmenu', 'dragstart']) {
 </header>
 <main class="contact-main merch-main" aria-label="Merch">
   <div class="merch-content">
-    <video controlslist="nodownload" class="merch-logo" src="/merch-logo-orange-wider-gaps.mp4" poster="/merch-logo-orange-wider-gaps.png" width="302" height="272" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <img class="merch-logo" src="/merch-still.jpg" width="384" height="346" alt="">
     <p>merch dropping 2027</p>
   </div>
 </main>
@@ -103,17 +125,7 @@ for (const type of ['contextmenu', 'dragstart']) {
 </footer>
 
 <script>
-const merchLogo = document.querySelector('.merch-logo');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function updateMerchLogo() {
-  if (reduceMotion.matches) {
-    merchLogo.pause();
-  } else {
-    merchLogo.play().catch(() => {});
-  }
-}
-updateMerchLogo();
-reduceMotion.addEventListener('change', updateMerchLogo);
+startLogo();
 
 
 const mobileMenu = document.querySelector('.mobile-menu');
@@ -129,7 +141,7 @@ document.addEventListener('keydown', event => {
 mobileMenu.addEventListener('click', event => {
   if (event.target.closest('a')) mobileMenu.open = false;
 });
-window.matchMedia('(max-width: 680px)').addEventListener('change', () => {
+watchMedia(window.matchMedia('(max-width: 680px)'), () => {
   mobileMenu.open = false;
 });
 </script>

@@ -58,7 +58,7 @@ html:has(#poster-viewer[open]) { overflow: hidden; }
   display: block;
   width: 96vw;
   height: calc(100vh - 112px);
-  height: calc(100dvh - 112px);
+  height: calc(100vh - 112px); height: calc(100dvh - 112px);
   object-fit: contain;
   cursor: zoom-out;
 }
@@ -75,6 +75,34 @@ html:has(#poster-viewer[open]) { overflow: hidden; }
   cursor: pointer;
 }
 </style>
+<style>
+dialog:not([open]) { display:none; }
+dialog.legacy-dialog[open] { display:block; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; z-index:9999; overflow:auto; box-shadow:0 0 0 100vmax #000c; }
+</style>
+<script>
+function watchMedia(query, handler) {
+  if (query.addEventListener) query.addEventListener('change', handler);
+  else query.addListener(handler);
+}
+function prepareDialog(element) {
+  if (element.showModal) return;
+  element.classList.add('legacy-dialog');
+  element.showModal = function () {
+    element.open = true;
+    element.setAttribute('open', '');
+    element.querySelector('button').focus();
+  };
+  element.close = function () {
+    element.open = false;
+    element.removeAttribute('open');
+    element.dispatchEvent(new Event('close'));
+  };
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && element.open &&
+        element.dispatchEvent(new Event('cancel', {cancelable:true}))) element.close();
+  });
+}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -210,6 +238,7 @@ html:has(#poster-viewer[open]) { overflow: hidden; }
 </dialog>
 <script>
 const viewer = document.querySelector('#poster-viewer');
+prepareDialog(viewer);
 const preview = viewer.querySelector('img');
 document.querySelectorAll('.archive-gallery img').forEach(poster => {
   const button = document.createElement('button');
@@ -239,7 +268,7 @@ document.addEventListener('keydown', event => {
 mobileMenu.addEventListener('click', event => {
   if (event.target.closest('a')) mobileMenu.open = false;
 });
-window.matchMedia('(max-width: 680px)').addEventListener('change', () => {
+watchMedia(window.matchMedia('(max-width: 680px)'), () => {
   mobileMenu.open = false;
 });
 </script>

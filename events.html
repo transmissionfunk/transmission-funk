@@ -68,6 +68,12 @@ for (const type of ['contextmenu', 'dragstart']) {
   }, true);
 }
 </script>
+<script>
+function watchMedia(query, handler) {
+  if (query.addEventListener) query.addEventListener('change', handler);
+  else query.addListener(handler);
+}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -177,7 +183,7 @@ document.addEventListener('keydown', event => {
 mobileMenu.addEventListener('click', event => {
   if (event.target.closest('a')) mobileMenu.open = false;
 });
-window.matchMedia('(max-width: 680px)').addEventListener('change', () => {
+watchMedia(window.matchMedia('(max-width: 680px)'), () => {
   mobileMenu.open = false;
 });
 </script>

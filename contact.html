@@ -37,6 +37,12 @@ for (const type of ['contextmenu', 'dragstart']) {
   }, true);
 }
 </script>
+<script>
+function watchMedia(query, handler) {
+  if (query.addEventListener) query.addEventListener('change', handler);
+  else query.addListener(handler);
+}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -67,7 +73,7 @@ for (const type of ['contextmenu', 'dragstart']) {
   <section class="contact-content" aria-label="Contact Transmission Funk">
     <div class="contact-grid">
       <div class="contact-animation">
-        <video controlslist="nodownload" id="dancing-video" width="532" height="350" preload="auto" muted loop playsinline controls aria-label="Transmission Funk dancing animation">
+        <video controlslist="nodownload" id="dancing-video" poster="/dance.jpg" width="532" height="350" preload="auto" muted loop playsinline controls aria-label="Transmission Funk dancing animation">
           <source src="contact-dancing-five-colour-vhs.mp4" type="video/mp4">
         </video>
       </div>
@@ -138,7 +144,7 @@ function playDance() {
   if (glassMotion.matches) { dance.pause(); dance.controls = true; return; }
   dance.play().then(() => { dance.controls = false; }).catch(() => { dance.controls = true; });
 }
-glassMotion.addEventListener('change', playDance);
+watchMedia(glassMotion, playDance);
 playDance();
 </script>
 <script>
@@ -155,7 +161,7 @@ document.addEventListener('keydown', event => {
 mobileMenu.addEventListener('click', event => {
   if (event.target.closest('a')) mobileMenu.open = false;
 });
-window.matchMedia('(max-width: 680px)').addEventListener('change', () => {
+watchMedia(window.matchMedia('(max-width: 680px)'), () => {
   mobileMenu.open = false;
 });
 </script>
