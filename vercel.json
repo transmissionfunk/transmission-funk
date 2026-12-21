@@ -57,7 +57,7 @@
       "destination": "/api/subscribe.js"
     }
   ],
-    "builds": [
+  "builds": [
     {
       "src": "archive-posters/*.jpg",
       "use": "@vercel/static"
@@ -72,6 +72,14 @@
     },
     {
       "src": "*.{html,css,svg,ico,png,jpeg,jpg,webp,mp4,ttf}",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "robots.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "sitemap.xml",
       "use": "@vercel/static"
     }
   ]
