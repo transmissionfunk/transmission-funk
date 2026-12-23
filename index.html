@@ -702,7 +702,7 @@ form.addEventListener('submit', async event => {
       form.reset();
       if (dialog.open) dismissSignup();
       document.querySelector('.tv-signup-status').textContent =
-        'Check your inbox and spam folder for a confirmation link. Click it to finish signing up.';
+        'check your inbox';
     } else {
       status.textContent = result.message || 'Couldn’t submit your signup. Please try again.';
     }
