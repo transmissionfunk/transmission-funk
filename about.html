@@ -62,6 +62,7 @@ function startLogo() {
       return;
     }
     if (!logo.hasAttribute('src')) logo.src = logo.dataset.src;
+    logo.playbackRate = 1.2;
     logo.play().catch(() => {}); // Keep the poster if autoplay is unavailable.
   }
 
